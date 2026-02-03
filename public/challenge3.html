@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Challenge 3 - Admin Panel</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #1a1a2e;
+      color: #eee;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #00ff88;
+    }
+    .status {
+      background: #16213e;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+    .denied {
+      color: #ff4444;
+    }
+    .granted {
+      color: #00ff88;
+    }
+    .btn {
+      background: #00ff88;
+      color: #1a1a2e;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: #00cc6a;
+    }
+    a {
+      color: #00ff88;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 Challenge 3: Admin Panel</h1>
+
+    <div class="status">
+      <h2 id="status-title">Access Status:</h2>
+      <p id="status-text" class="denied">❌ Access Denied. You are not an admin.</p>
+    </div>
+
+    <button class="btn" onclick="checkFlag()">Get Flag</button>
+    <p id="flag-result"></p>
+
+    <p><a href="/">← Back to challenges</a></p>
+
+    <script>
+      function checkFlag() {
+        fetch('/flag3')
+          .then(res => res.json())
+          .then(data => {
+            if (data.flag) {
+              document.getElementById('flag-result').innerHTML = `
+                <span style="color: #00ff88;">Flag: ${data.flag}</span>
+              `;
+            } else {
+              document.getElementById('flag-result').innerHTML = `
+                <span style="color: #ff4444;">${data.error}</span>
+              `;
+            }
+          });
+      }
+    </script>
+  </div>
+</body>
+</html>
